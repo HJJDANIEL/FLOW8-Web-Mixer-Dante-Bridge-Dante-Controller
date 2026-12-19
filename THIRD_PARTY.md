@@ -1,6 +1,6 @@
 # Credits and licensing / 引用与许可
 
-FLOW8 Controller – Dante is distributed as source under [GNU GPL v3](LICENSE) (SPDX GPL-3.0-only). Original notices and terms for upstream materials remain applicable. Changes in this source release are dated 2026-12-19.
+FLOW8 Studio is distributed as source under [GNU GPL v3](LICENSE) (SPDX GPL-3.0-only). Original notices and terms for upstream materials remain applicable. Changes in this source release are dated 2026-12-19.
 
 ## Included source material / 随附内容
 

@@ -1,4 +1,4 @@
-# FLOW8 Controller – Dante
+# FLOW8 Studio — Web Mixing & Dante Integration
 
 [English](#english) · [中文](#中文) · [Ubuntu](docs/UBUNTU.md) · [Third-party notices](THIRD_PARTY.md)
 
@@ -40,7 +40,7 @@ Linux 主机需要 ALSA、USB MIDI 和 BlueZ。用 `arecord -l`、`aplay -l`、`
 
 ## English
 
-FLOW8 Controller – Dante is an independent browser console for the Behringer FLOW 8. Linux handles USB MIDI, Bluetooth LE readback and audio. The browser displays meters and controls the mixer. The UI is currently in Chinese. No manufacturer endorsement is implied.
+FLOW8 Studio is an independent browser console for the Behringer FLOW 8. Linux handles USB MIDI, Bluetooth LE readback and audio. The browser displays meters and controls the mixer. The UI is currently in Chinese. No manufacturer endorsement is implied.
 
 ### Try the demo
 
