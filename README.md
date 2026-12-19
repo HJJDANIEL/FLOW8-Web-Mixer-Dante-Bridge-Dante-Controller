@@ -1,4 +1,4 @@
-# FLOW8 Studio — Web Mixing & Dante Integration
+# FLOW8 Studio — Web Mixer, Dante Bridge & Dante Controller
 
 [English](#english) · [中文](#中文) · [Ubuntu](docs/UBUNTU.md) · [Third-party notices](THIRD_PARTY.md)
 
