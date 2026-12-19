@@ -1,0 +1,20 @@
+[Unit]
+Description=FLOW 8 dedicated audio host (full preemption and 20 us CPU wake latency)
+After=sys-kernel-debug.mount
+Wants=sys-kernel-debug.mount
+Before=user@1000.service
+
+[Service]
+Type=exec
+ExecStartPre=/bin/sh -ec 'echo full > /sys/kernel/debug/sched/preempt; grep -Fq "(full)" /sys/kernel/debug/sched/preempt'
+ExecStart=/usr/bin/python3 -I -c "import signal,struct; f=open('/dev/cpu_dma_latency','wb',buffering=0); f.write(struct.pack('i',20)); signal.pause()"
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/sys/kernel/debug/sched/preempt
+RestrictAddressFamilies=AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

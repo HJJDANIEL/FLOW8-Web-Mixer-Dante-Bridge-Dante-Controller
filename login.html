@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>登录 · FLOW 8</title>
+<link rel="icon" href="/favicon.ico?v=1" sizes="16x16 32x32 48x48 64x64">
+<style>
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;height:100dvh;color:#edf3fa;background:radial-gradient(ellipse at 50% 0,#193034,transparent 66%),#101418;font:15px system-ui,"Microsoft YaHei",sans-serif}
+main{width:min(390px,94vw);padding:clamp(16px,4vh,36px);border:1px solid #39434c;border-radius:12px;background:#1b2128;box-shadow:0 20px 55px #0004}
+header{display:flex;align-items:center;gap:10px;font:italic 900 25px Arial;letter-spacing:-1px}
+svg,i{color:#50e3c6}h1{font-size:20px;margin:22px 0}label{display:block;color:#bbc6d2;font-size:13px;margin-top:15px}
+input,button{border:1px solid #424d58;font:inherit;border-radius:6px}
+input{background:#11161c;color:white;display:block;width:100%;padding:12px;margin-top:7px;font-size:16px}
+input:focus{outline:2px solid #50e3c6}button{background:#50e3c6;font-weight:700;padding:12px;width:100%;cursor:pointer;margin-top:20px;color:#102622}
+p{color:#ffac88;margin:10px 0 0;font-size:13px}
+@media(max-height:480px){main{width:min(600px,96vw);padding:14px}h1{font-size:16px;margin:8px 0}form{display:grid;grid-template-columns:1fr 1fr;gap:8px}button,p{grid-column:1/-1;margin-top:4px}label{margin:0}}
+</style></head>
+<body><main>
+<header><svg width="30" height="32" viewBox="0 0 30 32" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 13v6m6-12v18M15 3v26m7-21v16m6-11v6"/></svg><b>FLOW <i>8</i></b></header>
+<h1>登录混音控制台</h1>
+<form method="post" action="/login">
+<label>用户名<input name="username" value="flow8" autocomplete="username" required></label>
+<label>登录码<input type="password" name="password" required autocomplete="current-password" autofocus></label>
+<!--error-->
+<button>进入控制台</button>
+</form></main></body></html>

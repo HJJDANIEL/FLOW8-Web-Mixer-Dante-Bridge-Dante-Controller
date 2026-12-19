@@ -1,0 +1,16 @@
+[Unit]
+Description=FLOW 8 audio and web health monitor
+After=flow8-console.service flow8-audio.service
+StartLimitIntervalSec=0
+
+[Service]
+EnvironmentFile=%h/.config/flow8/console.env
+ExecStart=/bin/bash %h/.local/lib/flow8/health.sh
+Restart=always
+RestartSec=5
+Nice=10
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,20 @@
+[Unit]
+Description=FLOW 8 console
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+WorkingDirectory=%h/flow8-next
+Environment=PYTHONPATH=%h/flow8-next/vendor
+Environment=FLOW8_PASSWORD_FILE=%h/.config/flow8/console-key.txt
+Environment=FLOW8_CARD=hw:F8,0
+Environment=FLOW8_MIDI=hw:F8,0,0
+Environment=FLOW8_BRIDGE_STATUS=%t/flow8-aes67/status.json
+EnvironmentFile=-%h/.config/flow8/console.env
+ExecStart=/usr/bin/python3 -B flow8d.py
+Restart=on-failure
+RestartSec=3
+UMask=0077
+
+[Install]
+WantedBy=default.target

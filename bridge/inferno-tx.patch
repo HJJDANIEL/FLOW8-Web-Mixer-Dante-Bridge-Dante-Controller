@@ -1,0 +1,59 @@
+--- a/inferno_aoip/src/device_server/mod.rs
++++ b/inferno_aoip/src/device_server/mod.rs
+@@ -45,4 +45,9 @@
+ pub use crate::ring_buffer::{new_owned, ExternalBufferParameters, PositionReportDestination, RBInput};
+ pub use settings::Settings;
++
++// FLOW 8 has a single producer timeline, also shared by the two laboratory peers.
++// Called once per packet before any channel reads. Returns its committed prefix.
++pub static RX_PACKET: std::sync::OnceLock<fn(usize, usize)> = std::sync::OnceLock::new();
++pub static TX_COMMITTED: std::sync::OnceLock<fn(usize, usize) -> usize> = std::sync::OnceLock::new();
+ pub type AtomicSample = atomic::Atomic<Sample>;
+ 
+--- a/inferno_aoip/src/device_server/flows_tx.rs
++++ b/inferno_aoip/src/device_server/flows_tx.rs
+@@ -153,4 +153,6 @@
+         pbuff[5..9].copy_from_slice(&(subsec_samples as u32).to_be_bytes());
+         let start_ts = (flow.next_ts as Clock).wrapping_add_signed(self.timestamp_shift);
++        let committed = super::TX_COMMITTED.get()
++          .map_or(flow.fpp, |check| check(start_ts, flow.fpp).min(flow.fpp));
+         for (index_in_flow, &ch_opt) in flow.channel_indices.iter().enumerate() {
+           if let Some(ch_index) = ch_opt {
+@@ -158,5 +160,5 @@
+             // TODO remove not really necessary copy to tmp_samples, write_*_samples could read directly from ring buffer
+             let r =
+-              self.channels_sources[ch_index].read_at(start_ts as usize, &mut tmp_samples[0..flow.fpp]);
++              self.channels_sources[ch_index].read_at(start_ts as usize, &mut tmp_samples[..committed]);
+             if r.useful_start_index != 0 || r.useful_end_index != flow.fpp {
+               /* error!(
+--- a/inferno_aoip/src/device_server/mdns_server.rs
++++ b/inferno_aoip/src/device_server/mdns_server.rs
+@@ -97,4 +97,8 @@
+   pub fn add_tx_channel(&self, index: usize) {
+     let self_info = &*self.self_info;
++    // Reproduce the measured DVS forward packet size and flow width only on lo.
++    let dvs = self_info.ip_address.is_loopback() && self_info.friendly_hostname == "TestA"
++      && std::env::var("LAB_DVS").as_deref() == Ok("1");
++    let (max_fpp, width) = if dvs { (60, 4) } else { (FPP_MAX_ADVERTISED, MAX_CHANNELS_IN_FLOW) };
+     let bundle = self
+       .multicasts_by_channel
+@@ -118,6 +122,6 @@
+         .add_txt_truncated(kv("en", self_info.bits_per_sample))
+         .add_txt_truncated(kv("latency_ns", self_info.latency_ns /* FIXME should be tx latency */))
+-        .add_txt_truncated(format!("fpp={},{}", FPP_MAX_ADVERTISED, FPP_MIN))
+-        .add_txt_truncated(kv("nchan", MAX_CHANNELS_IN_FLOW.min(self_info.tx_channels.len() as u16)));
++        .add_txt_truncated(format!("fpp={},{}", max_fpp, FPP_MIN))
++        .add_txt_truncated(kv("nchan", width.min(self_info.tx_channels.len() as u16)));
+       if default {
+         b = b.add_txt_truncated("default");
+--- a/inferno_aoip/src/device_server/flows_rx.rs
++++ b/inferno_aoip/src/device_server/flows_rx.rs
+@@ -122,3 +122,8 @@
+             let latency = wrapped_diff(now, timestamp).clamp(0, i32::MAX as _);
+             sd.actual_latency_samples.fetch_max(latency as _, Ordering::Relaxed);
++            if write && recv_size > 9 {
++              if let Some(report) = super::RX_PACKET.get() {
++                report(latency as usize, sd.latency_samples);
++              }
++            }
+           }

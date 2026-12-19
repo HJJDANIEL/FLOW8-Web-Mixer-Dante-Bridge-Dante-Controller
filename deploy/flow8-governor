@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+for policy in /sys/devices/system/cpu/cpufreq/policy*/scaling_governor; do
+    echo performance > "$policy"
+done

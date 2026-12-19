@@ -1,0 +1,18 @@
+[Unit]
+Description=FLOW 8 private USB and RTP audio graph
+StartLimitIntervalSec=0
+
+[Service]
+WorkingDirectory=%h/flow8-next
+Environment="FLOW8_AUDIO=meters"
+EnvironmentFile=-%h/.config/flow8/console.env
+EnvironmentFile=-%t/flow8-mode.env
+ExecStart=/bin/sh bridge/local.sh python3 -Bu bridge/aes67.py $FLOW8_AUDIO --card hw:F8,0
+Restart=on-failure
+RestartSec=4
+KillMode=mixed
+TimeoutStopSec=9
+UMask=0077
+
+[Install]
+WantedBy=default.target

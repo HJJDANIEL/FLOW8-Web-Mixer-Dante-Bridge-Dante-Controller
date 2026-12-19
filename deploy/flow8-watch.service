@@ -1,0 +1,13 @@
+[Unit]
+Description=FLOW 8 persistent overnight audio diagnostics
+After=flow8-audio.service
+
+[Service]
+ExecStart=/usr/bin/python3 -Bu %h/flow8-next/deploy/watch_audio.py
+Nice=10
+UMask=0077
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
