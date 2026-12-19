@@ -2,6 +2,22 @@
 
 [English](#english) · [中文](#中文) · [Ubuntu](docs/UBUNTU.md) · [Third-party notices](THIRD_PARTY.md)
 
+![FLOW 8 ↔ Dell OptiPlex 3050 MFF ↔ Dante network](docs/images/connections.svg)
+
+**连接方式 · Connections** — 一根 USB 线同时传输双向音频和 MIDI。蓝牙用于控制与回读，服务器通过千兆网口收发 Dante 音频。
+
+One USB cable carries audio both ways and MIDI. Bluetooth LE handles control and readback. The Linux server connects to the Dante network over Gigabit Ethernet.
+
+### 界面截图 · Screenshots
+
+以下为模拟模式下的示例路由。Screenshots use the built-in demo with example routes.
+
+[![Web Mixer · 网页混音台](docs/images/web-mixer.png)](docs/images/web-mixer.png)
+
+| USB Dante · USB 音频映射 | Dante Controller · 网络订阅矩阵 |
+| --- | --- |
+| [![USB audio mapping](docs/images/usb-dante.png)](docs/images/usb-dante.png) | [![Dante network subscriptions](docs/images/dante-controller.png)](docs/images/dante-controller.png) |
+
 ## 中文
 
 **让原本没有 Dante 接口的 Behringer FLOW 8 收发 Dante 音频。** 在 Linux 服务器上部署 FLOW8 Studio，通过 USB 和低功耗蓝牙（BLE）连接混音台，再将服务器的有线网口接入 Dante 网络。服务器负责在 USB 音频与 Dante 网络之间双向转发。

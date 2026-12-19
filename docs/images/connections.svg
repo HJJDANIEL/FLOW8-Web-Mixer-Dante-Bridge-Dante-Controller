@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="530" viewBox="0 0 1280 530" font-family="Arial, sans-serif" fill="#f1f6fb" font-size="20" text-anchor="middle">
+<title>FLOW8 Studio | USB audio, Bluetooth LE, Ethernet and browser control</title>
+<rect width="1280" height="530" rx="18" fill="#10151c"/>
+<g font-weight="bold" font-size="22">
+ <text x="36" y="46" text-anchor="start" fill="#58e2c5">FLOW8 Studio</text>
+ <text x="1244" y="46" text-anchor="end" fill="#adc2d3" font-size="18">48 kHz   /   10 TX   +   4 RX</text>
+</g>
+<path stroke="#354451" d="M36 67H1244"/>
+<g fill="#1c2631" stroke="#394b5c" stroke-width="2">
+ <rect x="32" y="104" width="236" height="234" rx="15"/>
+ <rect x="489" y="92" width="302" height="258" rx="15" stroke="#3dab98" fill="#142d30"/>
+ <rect x="1012" y="104" width="236" height="234" rx="15"/>
+ <rect x="401" y="433" width="478" height="72" rx="12"/>
+</g>
+<!-- Mixer -->
+<g stroke="#a9bed0" stroke-width="2" fill="#101720">
+ <rect x="72" y="135" width="156" height="95" rx="8"/>
+ <path d="M92 168v46m23-46v46m23-46v46m23-46v46m23-46v46m23-46v46" stroke="#587086"/>
+ <circle cx="92" cy="152" r="5"/><circle cx="115" cy="152" r="5"/><circle cx="138" cy="152" r="5"/><circle cx="161" cy="152" r="5"/>
+</g>
+<path stroke="#59e1c5" stroke-width="8" d="M85 185h14m9 11h14m9-17h14m9 24h14m9-13h14m9-9h14M180 152h34"/>
+<!-- Micro PC -->
+<rect x="535" y="130" width="210" height="88" rx="8" fill="#0c141b" stroke="#9eb8c4" stroke-width="2"/>
+<path d="M556 147h98m-98 10h98m-98 10h98m-98 10h98m-98 10h98m-98 10h98" stroke="#405968" stroke-width="4"/>
+<circle cx="719" cy="152" r="7" fill="#50e3c6"/>
+<path d="M705 184h20m-20 12h20" stroke="#94acbd" stroke-width="5"/>
+<!-- Network -->
+<g stroke="#8dcfff" stroke-width="3" fill="#203c52">
+ <path d="M1130 164v25h-61v17m61-17v17m0-17h61v17" fill="none"/>
+ <rect x="1109" y="135" width="42" height="29" rx="5"/>
+ <rect x="1049" y="206" width="40" height="24" rx="4"/><rect x="1110" y="206" width="40" height="24" rx="4"/><rect x="1171" y="206" width="40" height="24" rx="4"/>
+</g>
+<g font-weight="bold" font-size="23">
+ <text x="150" y="271">Behringer FLOW 8</text><text x="640" y="251">Dell OptiPlex 3050 MFF</text><text x="1130" y="271">Dante network</text>
+</g>
+<g fill="#b8c9d9" font-size="19">
+ <text x="150" y="305">USB mixer</text><text x="640" y="283">Intel Core i3-7100T</text><text x="640" y="317" fill="#58e2c5">Ubuntu Linux · FLOW8 Studio</text><text x="1130" y="305">Switch + endpoints</text>
+</g>
+<g stroke-width="3">
+ <path stroke="#58e2c5" d="M268 151H477M791 151H1000"/>
+ <path fill="#58e2c5" d="M488 151l-15-8v16zM1011 151l-15-8v16z"/>
+ <path stroke="#85caff" d="M280 211H489M803 211H1012"/>
+ <path fill="#85caff" d="M269 211l15-8v16zM792 211l15-8v16z"/>
+ <path stroke="#c8b3ff" stroke-dasharray="6 6" d="M280 292H477M640 362V421"/>
+ <path fill="#c8b3ff" d="M269 292l15-8v16zM488 292l-15-8v16zM640 350l-8 15h16zM640 433l-8-15h16z"/>
+</g>
+<g font-size="19" font-weight="bold">
+ <text x="378" y="136" fill="#58e2c5">USB · 10 ch</text><text x="902" y="136" fill="#58e2c5">Dante TX · 10 ch</text>
+ <text x="378" y="196" fill="#85caff">USB · 4 ch</text><text x="902" y="196" fill="#85caff">Dante RX · 4 ch</text>
+ <text x="378" y="277" fill="#c8b3ff">Bluetooth LE</text>
+</g>
+<g font-size="17" fill="#b9c9d6">
+ <text x="378" y="235">USB MIDI control</text><text x="902" y="240">Gigabit Ethernet</text>
+ <text x="378" y="317">Control + readback</text><text x="658" y="398" text-anchor="start" fill="#c8b3ff">Wi-Fi / LAN</text>
+</g>
+<text x="640" y="464" font-weight="bold">Web browser</text>
+<text x="640" y="489" font-size="17" fill="#c5d5e0">Mixing · Meters · Dante routing</text>
+</svg>
