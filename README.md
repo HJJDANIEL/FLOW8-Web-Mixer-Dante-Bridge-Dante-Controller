@@ -4,7 +4,16 @@
 
 ## 中文
 
-用浏览器控制 Behringer FLOW 8，并在同一个控制台管理 USB 音频和 Dante 网络订阅。浏览器只传递控制和状态数据，音频由 Linux 服务器和网络端点处理。界面目前为中文。这是社区项目，与设备厂商无隶属关系。
+**让原本没有 Dante 接口的 Behringer FLOW 8 收发 Dante 音频。** 在 Linux 服务器上部署 FLOW8 Studio，通过 USB 和低功耗蓝牙（BLE）连接混音台，再将服务器的有线网口接入 Dante 网络。服务器负责在 USB 音频与 Dante 网络之间双向转发。
+
+| 方向 | 音频路径 | 通道数 | 实测延迟 |
+| --- | --- | ---: | ---: |
+| 发送 TX | FLOW 8 → USB → Linux 服务器 → Dante 网络 | 10 | **4 ms** |
+| 接收 RX | Dante 网络 → Linux 服务器 → USB → FLOW 8 | 4 | **4.4 ms** |
+
+以上是项目现场实测值，其他硬件、缓冲区和网络配置下的延迟可能不同。参见 [Ubuntu 参考配置](docs/UBUNTU.md)。
+
+USB 还承担 MIDI 控制，蓝牙用于参数控制和状态回读。浏览器可以调音、看电平、管理网络订阅，音频无需经过浏览器。界面目前为中文。本项目由社区独立开发。
 
 ### 先在本机体验
 
@@ -40,7 +49,16 @@ Linux 主机需要 ALSA、USB MIDI 和 BlueZ。用 `arecord -l`、`aplay -l`、`
 
 ## English
 
-FLOW8 Studio is an independent browser console for the Behringer FLOW 8. Linux handles USB MIDI, Bluetooth LE readback and audio. The browser displays meters and controls the mixer. The UI is currently in Chinese. No manufacturer endorsement is implied.
+**FLOW8 Studio adds bidirectional Dante audio to the Behringer FLOW 8, a mixer with no built-in Dante interface.** Run it on a Linux server, connect the mixer over USB and Bluetooth LE, and connect the server to the Dante network over Ethernet. The server bridges USB audio and Dante in both directions.
+
+| Direction | Audio path | Channels | Measured latency |
+| --- | --- | ---: | ---: |
+| Transmit (TX) | FLOW 8 → USB → Linux server → Dante network | 10 | **4 ms** |
+| Receive (RX) | Dante network → Linux server → USB → FLOW 8 | 4 | **4.4 ms** |
+
+These measurements come from the project setup. Latency varies with hardware, buffering and network configuration. See the [Ubuntu reference profile](docs/UBUNTU.md).
+
+USB also carries MIDI commands. Bluetooth LE provides mixer control and state readback. The browser lets you mix, monitor levels and manage subscriptions while audio flows through the server. The UI is currently in Chinese. This independent community project has no manufacturer affiliation.
 
 ### Try the demo
 
